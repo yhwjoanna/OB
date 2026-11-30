@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>難相處的同事 課堂回饋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F4F0;--ink:#232320;--gray:#666;--line:#232320;--red:#E61919;--soft:#E7E7E1;--bar:#232320;--sans:'Noto Sans TC',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--disp:'Archivo Black','Archivo',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+a{color:inherit}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;border:2.5px solid var(--ink);margin:24px 42px;display:none;flex-direction:column;background:var(--paper)}
+.slide.active{display:flex}
+.meta{display:flex;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding:12px 26px;font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--gray);text-transform:uppercase;flex:none}
+.head{display:flex;border-bottom:1.5px solid var(--ink);flex:none}
+.head .idx{width:150px;border-right:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:42px var(--disp);color:var(--red)}
+.head .t{flex:1;padding:14px 24px}
+.head h2{font:700 30px/1.25 var(--sans);letter-spacing:-.01em}
+.head .en{display:block;font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--gray);margin-top:5px;text-transform:uppercase}
+.head .note{width:170px;border-left:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font:500 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--gray);text-transform:uppercase;padding:0 10px}
+.band{border-bottom:1.5px solid var(--ink);padding:11px 26px;font-weight:700;font-size:16px;line-height:1.6;flex:none}
+.body{flex:1;min-height:0;display:grid}
+.foot{border-top:1.5px solid var(--ink);padding:10px 26px;display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.12em;color:var(--gray);flex:none}
+.cell{padding:18px 24px;border-right:1px solid var(--ink);min-height:0;display:flex;flex-direction:column;gap:9px}
+.cell:last-child{border-right:none}
+.tag{font:500 11px var(--mono);letter-spacing:.1em;color:var(--gray);text-transform:uppercase}
+.cell h3{font:700 19px/1.35 var(--sans)}
+.cell p{font-size:15px;line-height:1.55}
+/* cover */
+.cover{flex:1;display:grid;grid-template-columns:1.35fr 1fr}
+.cover .l{padding:44px 48px;border-right:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.cover .kick{font:500 12px var(--mono);letter-spacing:.14em;color:var(--red)}
+.cover h1{font:900 54px/1.38 var(--sans);letter-spacing:-.01em}
+.cover .sub{font-size:19px;line-height:1.5;max-width:560px}
+.cover .r{display:grid;grid-template-rows:repeat(4,1fr)}
+.cover .r div{border-bottom:1px solid var(--ink);padding:16px 26px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cover .r div:last-child{border-bottom:none}
+.cover .r .lbl{font:500 11px var(--mono);letter-spacing:.12em;color:var(--gray)}
+.cover .r .val{font:700 22px var(--sans)}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:var(--lw,220px) 1fr 34px;align-items:center;gap:12px;font-size:14.5px;line-height:1.25}
+.bar .lab b{font-family:var(--mono);font-size:12px;margin-right:6px;color:var(--gray)}
+.bar .trk{height:16px;background:var(--soft);position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
+.bar.hi .fill{background:var(--red)}
+.bar .n{font:700 14px var(--mono);text-align:right}
+.bar.zero{color:var(--gray)}
+.cond{font:500 11px var(--mono);color:var(--gray);letter-spacing:.04em;display:block;margin-top:2px}
+.ask{margin-top:auto;border-top:1px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.5}
+.ask b{font:700 11px var(--mono);letter-spacing:.1em;color:var(--red);display:block;margin-bottom:3px}
+.big{font:64px/1 var(--disp);color:var(--red)}
+/* rounds grid */
+.rgrid{grid-template-columns:repeat(5,1fr)}
+.rgrid .cell{padding:16px 16px;gap:8px}
+.rgrid .bar{grid-template-columns:1fr 26px;gap:6px;font-size:13px}
+.rgrid .bar .lab{grid-column:1/3}
+.rgrid .bar .trk{height:12px}
+.rgrid .sec{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--gray);margin-top:4px;text-transform:uppercase;border-top:1px dashed #999;padding-top:6px}
+/* quotes */
+.qgrid{grid-template-columns:repeat(3,1fr)}
+.quote{font-size:17px;line-height:1.55;border-left:3px solid var(--red);padding-left:12px}
+.body[style*="--qs"] .quote{font-size:16px}
+.quote.alt{border-left-color:var(--gray)}
+.who{font:500 11px var(--mono);letter-spacing:.08em;color:var(--gray);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);padding:4px 9px;font:500 11.5px var(--mono);letter-spacing:.03em;text-decoration:none;background:var(--paper)}
+.chip:hover{background:var(--ink);color:var(--paper)}
+.chip i{font-style:normal;color:var(--red)}
+.chip:hover i{color:var(--paper)}
+/* map table */
+.map{width:100%;border-collapse:collapse;font-size:14.5px}
+.map th{font:500 11px var(--mono);letter-spacing:.1em;color:var(--gray);text-align:left;padding:9px 14px;border-bottom:1.5px solid var(--ink);text-transform:uppercase}
+.map td{padding:8px 14px;border-bottom:1px solid #bbb;vertical-align:middle;line-height:1.4}
+.map td:first-child{font-weight:600}
+.map .chips{margin:0}
+/* nav */
+#nav{position:fixed;right:14px;bottom:10px;display:flex;transition:opacity .3s;gap:6px;align-items:center;font:500 11px var(--mono);color:var(--gray);z-index:5}
+#nav button{border:1.5px solid var(--ink);background:var(--paper);font:700 13px var(--mono);width:30px;height:28px;cursor:pointer;color:var(--ink)}
+#nav button:hover{background:var(--ink);color:var(--paper)}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--red);transition:width .25s ease;z-index:4}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+/* narrow: long document */
+@media (max-width:760px){
+  #viewport{position:static;display:block;overflow:visible}
+  #stage{width:auto;height:auto;transform:none!important}
+  .slide{position:static;display:flex!important;margin:16px;border-width:2px}
+  .head .idx{width:64px;font-size:26px}.head .note{display:none}.head h2{font-size:22px}
+  .body,.cover,.rgrid,.qgrid,.g2{grid-template-columns:1fr!important}
+  .cell{border-right:none;border-bottom:1px solid var(--ink)}
+  .cover .l{border-right:none;border-bottom:1.5px solid var(--ink);padding:26px 20px}.cover h1{font-size:38px}
+  .bar{grid-template-columns:1fr 30px}.bar .lab{grid-column:1/3}
+  .map th:nth-child(2),.map td:nth-child(2){display:none}
+  #nav,#bar{display:none}
+}
+.scn{font-size:12.5px;line-height:1.5;color:var(--gray);margin:-3px 0 2px}
+.cell p.scn,.tsc p.scn{font-size:12.5px;line-height:1.5;color:var(--gray);margin:-2px 0 2px}
+.tree{grid-template-rows:repeat(5,1fr)}
+.trow{display:grid;grid-template-columns:230px 26px 270px 1fr;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid #c8c8c2;min-height:0}
+.trow:last-child{border-bottom:none}
+.trow.dim{opacity:.45}
+.tr2{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;border:1.5px solid var(--ink);padding:7px 10px;background:#fff}
+.tk{font:700 12px var(--mono);color:var(--gray)}.tlab{font-size:14.5px;font-weight:700;line-height:1.3}.tn{font:700 18px var(--mono);text-align:right}
+.tarr{font:700 20px var(--mono);color:var(--red);text-align:center}
+.tsc h4{font-size:15.5px;font-weight:700;line-height:1.3}
+.topts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.topt{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.3}
+.topt .tl b{font:700 11.5px var(--mono);color:var(--gray);margin-right:5px}
+.topt .tb{display:grid;grid-template-columns:1fr 22px;align-items:center;gap:6px}
+.topt .trk{height:10px;background:var(--soft);position:relative}.topt .fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
+.topt.hi .fill{background:var(--red)}.topt .n{font:700 13px var(--mono);text-align:right}.topt.zero{color:var(--gray)}
+@media (max-width:760px){.trow{grid-template-columns:1fr;padding:12px 16px}.tarr{display:none}.topts{grid-template-columns:1fr}}
+.lens{display:block;font-size:11.5px;line-height:1.35;color:var(--red);font-weight:500;margin-top:1px}
+.topt .tl .lens{font-size:11px}
+a.lens{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a.lens:hover{background:var(--red);color:#fff}
+a.lens .lk{font-family:var(--mono);font-size:.85em;margin-left:3px}
+.give{border-top:1px solid var(--ink);padding-top:9px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.give p{font-size:13.5px;line-height:1.5}
+.give .chips{margin-top:2px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide active">
+  <div class="meta"><span>OB-7 ── 團體與工作團隊</span><span>課堂回饋</span><span>HRMA912 ── 2026.11.30</span></div>
+  <div class="cover">
+    <div class="l"><span class="kick">SIM ── 難相處的同事</span><h1>難相處的同事<br>全班作答結果</h1>
+      <p class="sub">結局分布、各回合選擇、心得摘錄與對應理論。</p></div>
+    <div class="r">
+      <div><span class="lbl">分析份數</span><span class="val">14 份作答紀錄</span></div>
+      <div><span class="lbl">任務進度</span><span class="val">14 份全部做到 10</span></div>
+      <div><span class="lbl">三項指標都高</span><span class="val">6 / 14</span></div>
+      <div><span class="lbl">心得摘錄</span><span class="val">匿名，略作刪節</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>YU-HSUAN WANG</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>結局</span><span>N = 14</span></div>
+  <div class="head"><div class="idx">02</div><div class="t"><h2>結局分布</h2><span class="en">Final ending of each record</span></div><div class="note">[ 6 種結局 ]</div></div>
+  <div class="body" style="grid-template-columns:1.45fr 1fr">
+    <div class="cell" style="justify-content:center"><div class="bars" style="--lw:300px;gap:14px">
+      <div class="bar hi"><span class="lab">三項指標都高<span class="cond">任務 ≥ 7 · 信任 ≥ 7 · 資本 ≥ 5（遊玩時顯示為最好的一種結果）</span></span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">6</span></div>
+      <div class="bar"><span class="lab">各項居中<span class="cond">不符合其他條件（遊玩時顯示為一半一半）</span></span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">6</span></div>
+      <div class="bar"><span class="lab">個人資本耗盡<span class="cond">資本 ≤ 3（遊玩時顯示為你被消耗掉了）</span></span><span class="trk"><span class=fill style=width:33%></span></span><span class="n">2</span></div>
+      <div class="bar zero"><span class="lab">任務高，信任低<span class="cond">任務 ≥ 7 · 信任 &lt; 5</span></span><span class="trk"></span><span class="n">0</span></div>
+      <div class="bar zero"><span class="lab">信任高，任務低<span class="cond">信任 ≥ 7 · 任務 &lt; 5</span></span><span class="trk"></span><span class="n">0</span></div>
+      <div class="bar zero"><span class="lab">任務與信任都低<span class="cond">任務 &lt; 5 · 信任 &lt; 5</span></span><span class="trk"></span><span class="n">0</span></div>
+    </div></div>
+    <div class="cell"><span class="tag">[ 未達三項指標都高的原因 ]</span><div class="big">7/8</div>
+      <p>14 份的任務進度全部是 10。沒有走到三項指標都高的 8 份裡，有 7 份差在個人資本：5 份停在 4，2 份掉到 1 與 2。</p>
+      <p>另外 1 份的資本是 10，差在團隊信任只有 5。</p>
+      <div class="ask"><b>討論</b>彥廷個人資本的消耗，應由誰承擔？</div></div>
+  </div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>依各份最後一次遊玩計算</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>選擇</span><span>逐回合</span></div>
+  <div class="head"><div class="idx">03</div><div class="t"><h2>各回合選擇分布</h2><span class="en">第 1、2、4、5 回合 ── Final attempt of each record</span></div><div class="note">[ 紅色長條為最多人選<br>紅色小字為理論意涵，可點開講義 ]</div></div>
+  <div class="body rgrid" style="grid-template-columns:repeat(4,1fr)"><div class="cell"><span class="tag">[ 第 1 回合 n = 14 ]</span><h3>茶水間</h3><p class="scn">週一 09:40 茶水間。上週五的 P1 事故沒人值班，孟潔與承翰要彥廷出面處理柏睿的問題。</p><div class="bars"><div class="bar hi"><span class="lab"><b>A</b>整理成可查證的紀錄<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AC%8A%E5%8A%9B%E6%88%B0%E8%A1%93%EF%BC%88%E4%B8%80%EF%BC%89" title="權力戰術（一）">以紀錄作為事實基礎<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">9</span></div><div class="bar"><span class="lab"><b>B</b>當場把事情說出來<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%87%9D%E8%81%9A%E5%8A%9B" title="凝聚力">共同抱怨<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:11%></span></span><span class="n">1</span></div><div class="bar"><span class="lab"><b>C</b>先安撫大家，交給組長<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96" title="團隊程序：衝突水準">迴避型處理<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:33%></span></span><span class="n">3</span></div><div class="bar"><span class="lab"><b>D</b>直說不是自己的責任<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AD%A3%E5%BC%8F%E6%AC%8A%E5%8A%9B%E7%9A%84%E4%B8%89%E7%A8%AE%E9%A1%9E%E5%9E%8B" title="正式權力的三種類型">正式權責與非正式影響力<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:11%></span></span><span class="n">1</span></div></div></div><div class="cell"><span class="tag">[ 第 2 回合 n = 14 ]</span><h3>第一個行動</h3><p class="scn">週一 15:20。外部稽核三個月後會抽查系統變更與值班紀錄，彥廷決定踏出第一步。第 3 回合的場景依這一回合的選擇分岔，見下頁。</p><div class="bars"><div class="bar"><span class="lab"><b>A</b>私下找柏睿<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96" title="團隊程序：衝突水準">先陳述事實，再談評價<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:29%></span></span><span class="n">2</span></div><div class="bar hi"><span class="lab"><b>B</b>以身作則：兩人確認、交接表<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%AB%94%E4%B8%AD%E7%9A%84%E8%A6%8F%E7%AF%84" title="團體中的規範">以制度處理個人問題<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">7</span></div><div class="bar"><span class="lab"><b>C</b>找黃組長<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AC%8A%E5%8A%9B%E6%88%B0%E8%A1%93%EF%BC%88%E4%B8%80%EF%BC%89" title="權力戰術（一）">向上溝通的框架<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:57%></span></span><span class="n">4</span></div><div class="bar zero"><span class="lab"><b>D</b>直接向工程副總反映<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%94%BF%E6%B2%BB%EF%BC%9A%E6%AC%8A%E5%8A%9B%E7%9A%84%E9%81%8B%E4%BD%9C" title="政治：權力的運作">升級的門檻<span class="lk">↗</span></a></span><span class="trk"></span><span class="n">0</span></div><div class="bar"><span class="lab"><b>E</b>不採取行動<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-08_leadership.html#t=%E9%82%80%E8%AB%8B%E9%83%A8%E5%B1%AC%E5%BB%BA%E8%A8%80%EF%BC%8C%E6%9C%AA%E5%BF%85%E6%8F%9B%E4%BE%86%E5%BB%BA%E8%A8%80" title="邀請部屬建言，未必換來建言">不作為的成本<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:14%></span></span><span class="n">1</span></div></div></div><div class="cell"><span class="tag">[ 第 4 回合 n = 14 ]</span><h3>組長請你帶柏睿</h3><p class="scn">第五週一對一。組長請彥廷帶柏睿，但考核權、工時核可與成敗的課責仍留在組長手上。</p><div class="bars"><div class="bar"><span class="lab"><b>A</b>接，寫進目標並調降工作量<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AD%A3%E5%BC%8F%E6%AC%8A%E5%8A%9B%E7%9A%84%E4%B8%89%E7%A8%AE%E9%A1%9E%E5%9E%8B" title="正式權力的三種類型">完整授權的條件<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:44%></span></span><span class="n">4</span></div><div class="bar zero"><span class="lab"><b>B</b>接，口頭答應就好<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E5%85%AC%E5%B9%B3%E7%90%86%E8%AB%96" title="公平理論">未被紀錄的貢獻<span class="lk">↗</span></a></span><span class="trk"></span><span class="n">0</span></div><div class="bar"><span class="lab"><b>C</b>不接<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E8%A7%92%E8%89%B2%E8%A1%9D%E7%AA%81" title="角色衝突">界線的價值與代價<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:11%></span></span><span class="n">1</span></div><div class="bar hi"><span class="lab"><b>D</b>接，設三個月檢核點與退場條件<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E7%9B%AE%E6%A8%99%E8%A8%AD%E5%AE%9A%E7%90%86%E8%AB%96" title="目標設定理論">設定期限與檢核點<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">9</span></div></div></div><div class="cell"><span class="tag">[ 第 5 回合 n = 14 ]</span><h3>稽核前的決定</h3><p class="scn">第十二週，稽核前一週。稽核員下週進場，抽查系統變更與值班紀錄。</p><div class="bars"><div class="bar hi"><span class="lab"><b>A</b>在組會上一次攤開<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96" title="團隊程序：衝突水準">公開處理衝突<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">10</span></div><div class="bar"><span class="lab"><b>B</b>正式報告給副總與組長<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%94%BF%E6%B2%BB%EF%BC%9A%E6%AC%8A%E5%8A%9B%E7%9A%84%E9%81%8B%E4%BD%9C" title="政治：權力的運作">制度途徑的取捨<span class="lk">↗</span></a></span><span class="trk"><span class=fill style=width:40%></span></span><span class="n">4</span></div><div class="bar zero"><span class="lab"><b>C</b>幫孟潔轉組，撐過稽核<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-02_attitudes.html#t=%E5%93%A1%E5%B7%A5%E4%B8%8D%E6%BB%BF%E7%9A%84%E5%8F%8D%E6%87%89" title="員工不滿的反應">以人力流動吸收問題<span class="lk">↗</span></a></span><span class="trk"></span><span class="n">0</span></div><div class="bar zero"><span class="lab"><b>D</b>什麼都不做<span class="lens">拖延與決定權</span></span><span class="trk"></span><span class="n">0</span></div></div></div></div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>英文班第 4 回合多數選 A，本班多數選 D</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>決策路徑</span><span>第 2 → 3 回合</span></div>
+  <div class="head"><div class="idx">04</div><div class="t"><h2>第 2、3 回合的決策路徑</h2><span class="en">第 3 回合的場景由第 2 回合的選擇決定</span></div><div class="note">[ 5 條路徑 ]</div></div>
+  <div class="body tree"><div class="trow"><div class="tr2"><span class="tk">2A</span><span class="tlab">私下找柏睿</span><span class="tn">2</span></div><div class="tarr">→</div><div class="tsc"><h4>柏睿丟回一句話</h4><p class="scn">週三 11:05 小會議室。柏睿反駁，他的說法可能有一部分屬實。</p></div><div class="topts"><div class="topt hi"><span class="tl"><b>A</b>排出六週一對一帶做<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-04_perception.html#t=%E6%AD%B8%E5%9B%A0%E7%90%86%E8%AB%96" title="歸因理論">能力與意願的區分<span class="lk">↗</span></a></span><span class="tb"><span class="trk"><span class=fill style=width:100%></span></span><span class="n">2</span></span></div><div class="topt zero"><span class="tl"><b>B</b>要他自己寫三個月學習計畫<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E7%9B%AE%E6%A8%99%E8%A8%AD%E5%AE%9A%E7%90%86%E8%AB%96" title="目標設定理論">主導權的歸屬<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div><div class="topt zero"><span class="tl"><b>C</b>認為是推託，結束對話<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96" title="團隊程序：衝突水準">對話中止的代價<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div></div></div><div class="trow"><div class="tr2"><span class="tk">2B</span><span class="tlab">以身作則：兩人確認、交接表</span><span class="tn">7</span></div><div class="tarr">→</div><div class="tsc"><h4>新制度引起反彈</h4><p class="scn">週三 17:40 站立會議。新制度被看成是為一個人收拾善後。</p></div><div class="topts"><div class="topt hi"><span class="tl"><b>A</b>把規則攤在組會上，開放修改<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E5%85%AC%E5%B9%B3%E7%9A%84%E9%A1%9E%E5%88%A5" title="公平的類別">程序公平的作用<span class="lk">↗</span></a></span><span class="tb"><span class="trk"><span class=fill style=width:100%></span></span><span class="n">6</span></span></div><div class="topt"><span class="tl"><b>B</b>私下逐一安撫，請大家配合<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%AB%94%E4%B8%AD%E7%9A%84%E8%A6%8F%E7%AF%84" title="團體中的規範">表面遵從<span class="lk">↗</span></a></span><span class="tb"><span class="trk"><span class=fill style=width:17%></span></span><span class="n">1</span></span></div><div class="topt zero"><span class="tl"><b>C</b>撤回制度<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96" title="團隊程序：衝突水準">立即撤回<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div></div></div><div class="trow"><div class="tr2"><span class="tk">2C</span><span class="tlab">找黃組長</span><span class="tn">4</span></div><div class="tarr">→</div><div class="tsc"><h4>組長答應處理，兩週沒有下文</h4><p class="scn">兩週後 週二 09:30。口頭承諾沒有兌現。</p></div><div class="topts"><div class="topt hi"><span class="tl"><b>A</b>改成書面，副本留給自己<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AC%8A%E5%8A%9B%E6%88%B0%E8%A1%93%EF%BC%88%E4%B8%80%EF%BC%89" title="權力戰術（一）">書面化的承諾<span class="lk">↗</span></a></span><span class="tb"><span class="trk"><span class=fill style=width:100%></span></span><span class="n">4</span></span></div><div class="topt zero"><span class="tl"><b>B</b>再口頭提醒一次<span class="lens">重複同一個做法</span></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div><div class="topt zero"><span class="tl"><b>C</b>放棄這條路<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E4%BE%9D%E8%B3%B4%E6%80%A7%EF%BC%9A%E6%AC%8A%E5%8A%9B%E7%9A%84%E9%97%9C%E9%8D%B5" title="依賴性：權力的關鍵">向上管理的極限<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div></div></div><div class="trow dim"><div class="tr2"><span class="tk">2D</span><span class="tlab">直接向工程副總反映</span><span class="tn">0</span></div><div class="tarr">→</div><div class="tsc"><h4>組長認為被越級</h4><p class="scn">三天後 週四 15:00 組長辦公室。信已經寄出。</p></div><div class="topts"><div class="topt zero"><span class="tl"><b>A</b>邀組長共同具名回覆<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AC%8A%E5%8A%9B%E6%88%B0%E8%A1%93%EF%BC%88%E4%B8%80%EF%BC%89" title="權力戰術（一）">保留對方的立場<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div><div class="topt zero"><span class="tl"><b>B</b>堅持自己送出報告<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%94%BF%E6%B2%BB%E8%A1%8C%E7%82%BA%E7%9A%84%E9%81%93%E5%BE%B7%E6%80%A7" title="政治行為的道德性">立場正確與後續執行<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div><div class="topt zero"><span class="tl"><b>C</b>表示願意撤回<span class="lens">升級後撤回</span></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div></div></div><div class="trow"><div class="tr2"><span class="tk">2E</span><span class="tlab">不採取行動</span><span class="tn">1</span></div><div class="tarr">→</div><div class="tsc"><h4>張瑋提了離職</h4><p class="scn">三週後 週一 10:00。缺口持續三週，張瑋要走了。</p></div><div class="topts"><div class="topt hi"><span class="tl"><b>A</b>現在介入，找組長與柏睿<span class="lens">介入時機</span></span><span class="tb"><span class="trk"><span class=fill style=width:100%></span></span><span class="n">1</span></span></div><div class="topt zero"><span class="tl"><b>B</b>幫張瑋寫推薦信<span class="lens">照顧個人與處理結構</span></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div><div class="topt zero"><span class="tl"><b>C</b>什麼都不做，等考績<a class="lens" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-08_leadership.html#t=%E9%82%80%E8%AB%8B%E9%83%A8%E5%B1%AC%E5%BB%BA%E8%A8%80%EF%BC%8C%E6%9C%AA%E5%BF%85%E6%8F%9B%E4%BE%86%E5%BB%BA%E8%A8%80" title="邀請部屬建言，未必換來建言">集體沉默<span class="lk">↗</span></a></span><span class="tb"><span class="trk"></span><span class="n">0</span></span></div></div></div></div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>左側數字為走進該路徑的人數，右側為該場景中各選項人數</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>心得</span><span>N = 14</span></div>
+  <div class="head"><div class="idx">05</div><div class="t"><h2>想改的回合與討論題選擇</h2><span class="en">心得 A 與 B 題的選擇</span></div><div class="note">[ 每份<br>兩題 ]</div></div>
+  <div class="body" style="grid-template-columns:1fr 1fr">
+    <div class="cell"><span class="tag">[ A ── 想改的回合 ]</span><div class="bars" style="--lw:170px;gap:12px;margin-top:6px"><div class="bar"><span class="lab">第 1 回合</span><span class="trk"><span class=fill style=width:40%></span></span><span class="n">2</span></div><div class="bar hi"><span class="lab">第 2 回合</span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">5</span></div><div class="bar"><span class="lab">第 4 回合</span><span class="trk"><span class=fill style=width:40%></span></span><span class="n">2</span></div><div class="bar"><span class="lab">不只一個回合</span><span class="trk"><span class=fill style=width:20%></span></span><span class="n">1</span></div><div class="bar"><span class="lab">不會改</span><span class="trk"><span class=fill style=width:80%></span></span><span class="n">4</span></div></div>
+      <div class="ask"><b>討論</b>想改第 2 回合的 5 份裡，有 3 份改成私下找柏睿，另外各有 1 份改成以身作則、1 份考慮越級找副總。第一步處理人與處理制度，各適用於什麼條件？</div></div>
+    <div class="cell"><span class="tag">[ B ── 選答的討論題 ]</span><div class="bars" style="--lw:210px;gap:12px;margin-top:6px"><div class="bar hi"><span class="lab">問題的歸屬</span><span class="trk"><span class=fill style=width:100%></span></span><span class="n">6</span></div><div class="bar"><span class="lab">委責與卸責的界線</span><span class="trk"><span class=fill style=width:67%></span></span><span class="n">4</span></div><div class="bar"><span class="lab">越級的成本</span><span class="trk"><span class=fill style=width:50%></span></span><span class="n">3</span></div><div class="bar"><span class="lab">黃組長的處境</span><span class="trk"><span class=fill style=width:17%></span></span><span class="n">1</span></div></div>
+      <p style="margin-top:14px">選擇不改的 4 份，理由都與制度或權責歸屬有關：建立制度、設定退場機制、把問題交給有權責的人。</p></div>
+  </div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>依心得 A 提到的回合計算</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>心得摘錄</span><span>問題的歸屬</span></div>
+  <div class="head"><div class="idx">06</div><div class="t"><h2>問題的歸屬</h2><span class="en">連續三年績效不佳未被處理的管理機制</span></div><div class="note">[ 6 份 ]</div></div>
+  <div class="body qgrid">
+    <div class="cell"><span class="who">心得 ── 隱性的懲罰</span><p class="quote">隱性的懲罰能力強的人，因為你會得多，你跟他溝通的好，所以你去講。……然而次數越多，會發現做事情的永遠是那幾個人，其他的績效低弱，能力不足卻可以跟我領同樣的薪資，造成心理不平衡，進而選擇轉調離開。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%AB%94%E4%B8%AD%E7%9A%84%E8%A6%8F%E7%AF%84">CH 9·10 <i>團體中的規範</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E5%85%AC%E5%B9%B3%E7%90%86%E8%AB%96">CH 7·8 <i>公平理論</i></a></div></div>
+    <div class="cell"><span class="who">心得 ── 獎懲機制</span><p class="quote">當員工表現良好與不佳都沒有明顯差異時，容易使組織產生不公平感，降低其他員工的工作積極性，甚至形成「認真工作的人反而承擔更多責任」的現象。</p>
+      <p class="quote alt">招了工作能力不達標的人進來，是否代表招募管道有漏洞，或有標準需要調整。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E5%93%A1%E5%B7%A5%E5%B0%8D%E4%B8%8D%E5%85%AC%E5%B9%B3%E7%9A%84%E5%8F%8D%E6%87%89">CH 7·8 <i>員工對不公平的反應</i></a></div></div>
+    <div class="cell"><span class="who">心得 ── 主管的責任</span><p class="quote">面對組員反映柏睿，未意識到事情的嚴重性，遲遲無行動，導致團隊不信任。……將管理權限放到同職等關係的同儕間處理，未盡到當責的職能。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-08_leadership.html#t=%E4%BF%A1%E4%BB%BB%E8%88%87%E9%A0%98%E5%B0%8E">CH 12 <i>信任與領導</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-08_leadership.html#t=%E9%82%80%E8%AB%8B%E9%83%A8%E5%B1%AC%E5%BB%BA%E8%A8%80%EF%BC%8C%E6%9C%AA%E5%BF%85%E6%8F%9B%E4%BE%86%E5%BB%BA%E8%A8%80">CH 12 <i>邀請建言</i></a></div></div>
+  </div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>匿名摘錄，略作刪節</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>心得摘錄</span><span>委責與卸責的界線</span></div>
+  <div class="head"><div class="idx">07</div><div class="t"><h2>委責與卸責的界線</h2><span class="en">責任、權限、資源、課責</span></div><div class="note">[ 4 份 ]</div></div>
+  <div class="body qgrid">
+    <div class="cell"><span class="who">心得 ── 課責留在組長身上</span><p class="quote">在第四回合中，組長實際交付的是輔導柏睿及協助其提升工作能力的責任，但考核權、工時核可權與最終成敗的課責仍掌握在組長手中，也未明確提供額外的工時或人力資源。因此這樣的安排較偏向責任轉嫁，而非完整的授權。……透過明確的目標、期限及責任歸屬，可以避免短期協助演變為長期代勞，也使組長承擔其應有的管理責任。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AD%A3%E5%BC%8F%E6%AC%8A%E5%8A%9B%E7%9A%84%E4%B8%89%E7%A8%AE%E9%A1%9E%E5%9E%8B">CH 13 <i>正式權力</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E5%80%8B%E4%BA%BA%E6%AC%8A%E5%8A%9B%E7%9A%84%E5%85%A9%E7%A8%AE%E9%A1%9E%E5%9E%8B">CH 13 <i>個人權力</i></a></div></div>
+    <div class="cell"><span class="who">心得 ── 課責也交出去了</span><p class="quote">我認為責任、課責交出去，權限、資源留在原地，因為即使我跟柏睿談談，運用的是我的個人資本，想透過我的影響力去影響其他員工，但是實際上並不會對他的工作、獎懲、考績等項目有做實質上的變動……</p>
+      <p class="quote alt">而卸責就是把責任全部都推出去，但其他權力都留在原地或是只有部分交出，會導致被卸責者必須承擔責任，卻沒有相對應的權限、資源，且還需被卸責的人課責。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E8%A7%92%E8%89%B2%E8%A1%9D%E7%AA%81">CH 9·10 <i>角色衝突</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-10_stress.html#t=%E8%81%B7%E6%A5%AD%E5%80%A6%E6%80%A0">CH 18 <i>職業倦怠</i></a></div></div>
+    <div class="cell"><span class="tag">[ 兩份心得的分歧 ]</span>
+      <p>同一個第 4 回合，一份認為課責仍在組長身上，另一份認為課責已經跟著責任交給彥廷。</p>
+      <div class="ask"><b>討論</b>沒有考核權的人，能不能被課責？如果組長要把這件事變成真正的授權，四項之中至少還要交出哪一項？</div><div class="give"><span class="tag">[ 交出各項的作用 ]</span>
+<p><b>權限</b>：例如讓彥廷參與訂定檢核標準、提供考核意見。彥廷的回饋有正式權力支撐，不只靠個人權力。</p>
+<p><b>資源</b>：例如保留帶人的工時、調降工單量（第 4 回合 A）。帶人成為正式工作的一部分，增加的工作要求有對應的資源。</p>
+<p><b>課責</b>：講明彥廷對帶做與回報負責，柏睿的考核結果仍由組長負責。權限與課責對等，不會沒有權限卻要為結果負責。</p>
+<div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AD%A3%E5%BC%8F%E6%AC%8A%E5%8A%9B%E7%9A%84%E4%B8%89%E7%A8%AE%E9%A1%9E%E5%9E%8B">CH 13 <i>正式權力</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-10_stress.html#t=%E5%B7%A5%E4%BD%9C%E8%A6%81%E6%B1%82%E8%88%87%E8%B3%87%E6%BA%90%EF%BC%88JD-R%EF%BC%89">CH 18 <i>JD-R</i></a></div></div></div>
+  </div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>匿名摘錄，略作刪節</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>心得摘錄</span><span>轉折點</span></div>
+  <div class="head"><div class="idx">08</div><div class="t"><h2>轉折點與其他討論題摘錄</h2><span class="en">心得 A，以及越級與黃組長兩題</span></div><div class="note">[ 4 則 ]</div></div>
+  <div class="body" style="grid-template-columns:repeat(4,1fr);--qs:16px">
+    <div class="cell"><span class="tag">[ 第 4 回合 ── 界線 ]</span><p class="quote">……下次遇到相同的問題，會做自保的選擇，等把自己的職責做好了，再去幫助別人，對心理健康比較好，這樣也可以讓單位主管擔起他應有的責任。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-10_stress.html#t=%E5%B7%A5%E4%BD%9C%E8%A6%81%E6%B1%82%E8%88%87%E8%B3%87%E6%BA%90%EF%BC%88JD-R%EF%BC%89">CH 18 <i>JD-R</i></a></div></div>
+    <div class="cell"><span class="tag">[ 第 1 回合 ── 迴避 ]</span><p class="quote">但這種迴避型的衝突處理方式雖然使任務進度增加 2 分，卻因未正面回應團隊成員長期累積的不滿，導致團隊信任下降 2 分，個人資本也下降 1 分。……能避免團隊信任進一步下降，也能降低後續溝通流於情緒或個人指責的風險。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96">CH 9·10 <i>衝突水準</i></a></div></div>
+    <div class="cell"><span class="tag">[ 越級的成本 ]</span><p class="quote">……應確立常規申訴管道失能，且嚴重性對組織或團隊會造成重大或不可逆的損失，這時進行越級呈報才是負責任的行為，而非將自身置於風險之上。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%94%BF%E6%B2%BB%EF%BC%9A%E6%AC%8A%E5%8A%9B%E7%9A%84%E9%81%8B%E4%BD%9C">CH 13 <i>政治</i></a></div></div>
+    <div class="cell"><span class="tag">[ 如果你是黃組長 ]</span><p class="quote">設定KPI：確實做到績效考核設定，並給出退場機制。風險：惹高層不滿。……搭配人資單位處理：在第一個方案時，就讓公正第三方加入討論。風險：可能結果會留在原單位，但該員還是保持原本的工作態度。</p>
+      <div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E4%BE%9D%E8%B3%B4%E6%80%A7%EF%BC%9A%E6%AC%8A%E5%8A%9B%E7%9A%84%E9%97%9C%E9%8D%B5">CH 13 <i>依賴性</i></a></div></div>
+  </div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>匿名摘錄，略作刪節</span><span class="pn"></span></div>
+</section>
+<section class="slide">
+  <div class="meta"><span>OB-7 ── 課堂回饋</span><span>理論對照</span><span>點擊開啟講義頁</span></div>
+  <div class="head"><div class="idx">09</div><div class="t"><h2>遊戲情境與理論對照</h2><span class="en">每個情境都連到對應的講義頁</span></div><div class="note">[ 8 個情境 ]</div></div>
+  <div class="body" style="display:block;padding:4px 10px;overflow:auto"><table class="map"><tr><th>遊戲中的情境</th><th>呈現的現象</th><th>講義頁</th></tr><tr><td>連續三年沒有後果</td><td>低績效長期未處理，成為團隊默認的標準</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%AB%94%E4%B8%AD%E7%9A%84%E8%A6%8F%E7%AF%84">CH 9·10 <i>團體中的規範</i></a></div></td></tr><tr><td>1A、2C：先整理事實，再找組長</td><td>以證據與對業務的影響向上影響</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AC%8A%E5%8A%9B%E6%88%B0%E8%A1%93%EF%BC%88%E4%B8%80%EF%BC%89">CH 13 <i>權力戰術（一）</i></a></div></td></tr><tr><td>2D、5B：找工程副總</td><td>越過指揮鏈呈報與風險歸屬</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%94%BF%E6%B2%BB%EF%BC%9A%E6%AC%8A%E5%8A%9B%E7%9A%84%E9%81%8B%E4%BD%9C">CH 13 <i>政治</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%94%BF%E6%B2%BB%E8%A1%8C%E7%82%BA%E7%9A%84%E9%81%93%E5%BE%B7%E6%80%A7">CH 13 <i>政治行為的道德性</i></a></div></td></tr><tr><td>2B 之後：規則攤在組會上</td><td>程序公平讓新制度比較容易被接受</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-06_motivation.html#t=%E5%85%AC%E5%B9%B3%E7%9A%84%E9%A1%9E%E5%88%A5">CH 7·8 <i>公平的類別</i></a></div></td></tr><tr><td>第 4 回合：沒有考核權的帶人</td><td>有個人權力、沒有正式權力；角色期望互相衝突</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-09_power.html#t=%E6%AD%A3%E5%BC%8F%E6%AC%8A%E5%8A%9B%E7%9A%84%E4%B8%89%E7%A8%AE%E9%A1%9E%E5%9E%8B">CH 13 <i>正式權力</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E8%A7%92%E8%89%B2%E8%A1%9D%E7%AA%81">CH 9·10 <i>角色衝突</i></a></div></td></tr><tr><td>5A：在組會上一次攤開</td><td>在組會上公開處理任務衝突</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-07_teams.html#t=%E5%9C%98%E9%9A%8A%E7%A8%8B%E5%BA%8F%EF%BC%9A%E8%A1%9D%E7%AA%81%E6%B0%B4%E6%BA%96">CH 9·10 <i>衝突水準</i></a></div></td></tr><tr><td>結局：個人資本耗盡</td><td>要求高、資源少，且未獲正式認可</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-10_stress.html#t=%E8%81%B7%E6%A5%AD%E5%80%A6%E6%80%A0">CH 18 <i>職業倦怠</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-10_stress.html#t=%E5%B7%A5%E4%BD%9C%E8%A6%81%E6%B1%82%E8%88%87%E8%B3%87%E6%BA%90%EF%BC%88JD-R%EF%BC%89">CH 18 <i>JD-R</i></a></div></td></tr><tr><td>組長迴避，組員私下抱怨</td><td>沉默與對主管的信任</td><td><div class="chips"><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-08_leadership.html#t=%E9%82%80%E8%AB%8B%E9%83%A8%E5%B1%AC%E5%BB%BA%E8%A8%80%EF%BC%8C%E6%9C%AA%E5%BF%85%E6%8F%9B%E4%BE%86%E5%BB%BA%E8%A8%80">CH 12 <i>邀請建言</i></a><a class="chip" target="_blank" href="https://yhwjoanna.github.io/OB/lectures/OB-08_leadership.html#t=%E4%BF%A1%E4%BB%BB%E8%88%87%E9%A0%98%E5%B0%8E">CH 12 <i>信任與領導</i></a></div></td></tr></table></div>
+  <div class="foot"><span>NSYSU ── HRM</span><span>YU-HSUAN WANG</span><span class="pn"></span></div>
+</section>
+</div></div>
+<div id="bar"></div>
+<div id="nav"><button id="prev" aria-label="上一頁">←</button><span id="cnt"></span><button id="next" aria-label="下一頁">→</button></div>
+<script>
+var S=document.querySelectorAll('.slide'),cur=0,stage=document.getElementById('stage');
+S.forEach(function(s,i){var p=s.querySelector('.pn');if(p)p.textContent='P.'+String(i+1).padStart(2,'0')+'/'+String(S.length).padStart(2,'0');});
+function show(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,k){s.classList.toggle('active',k===cur);});document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;document.getElementById('bar').style.width=((cur+1)/S.length*100)+'%';}
+function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+k+')';}
+addEventListener('resize',fit);fit();show(0);
+var nav=document.getElementById('nav'),nt;function wake(){nav.style.opacity=1;clearTimeout(nt);nt=setTimeout(function(){nav.style.opacity=0},1800);}addEventListener('mousemove',wake);addEventListener('touchstart',wake);wake();
+document.getElementById('prev').onclick=function(){show(cur-1)};document.getElementById('next').onclick=function(){show(cur+1)};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+</script>
+</body>
+</html>
