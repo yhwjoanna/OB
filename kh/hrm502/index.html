@@ -558,7 +558,13 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
       "n": 15,
       "date": "2026-12-18",
       "title": "期末專題口頭報告",
-      "items": [],
+      "items": [
+        {
+          "unit": "課堂",
+          "label": "六組期末報告簡報（Classroom 檢視與下載）",
+          "href": "https://classroom.google.com/c/ODI2MTk2OTYxMTUx/m/ODk0NDE2MTA4ODQz/details"
+        }
+      ],
       "todo": "簡報初版於前一日 23:59 前上傳，報告後依意見修改再上傳"
     }
   ];
@@ -702,7 +708,8 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
         box.appendChild(w);
         var ready = s.items.filter(function (x) { return x.href; });
         var msg;
-        if (!s.items.length) msg = '本次為期末專題口頭報告，沒有新的講義。';
+        if (s.n === 15) msg = '本次為期末專題口頭報告，沒有新的講義；六組簡報放在 Classroom，可線上檢視或下載。';
+        else if (!s.items.length) msg = '本次沒有新的講義。';
         else if (!s.unlocked) msg = '本次教材尚未開放。';
         else if (!ready.length) msg = '本次教材尚未開放。';
         else msg = '本次要讀的教材共 ' + ready.length + ' 份';
