@@ -561,6 +561,16 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
       "items": [
         {
           "unit": "課堂",
+          "label": "期末報告流程表",
+          "href": "final_schedule_1218.html"
+        },
+        {
+          "unit": "課堂",
+          "label": "期末報告互評表",
+          "href": "https://docs.google.com/forms/d/e/1FAIpQLSe34EjPystU08emh-27YE-MWLIYvVehySF45-GaxUQveUky0Q/viewform"
+        },
+        {
+          "unit": "課堂",
           "label": "六組期末報告簡報（Classroom 檢視與下載）",
           "href": "https://classroom.google.com/c/ODI2MTk2OTYxMTUx/m/ODk0NDE2MTA4ODQz/details"
         }
@@ -708,7 +718,7 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
         box.appendChild(w);
         var ready = s.items.filter(function (x) { return x.href; });
         var msg;
-        if (s.n === 15) msg = '本次為期末專題口頭報告，沒有新的講義；六組簡報放在 Classroom，可線上檢視或下載。';
+        if (s.n === 15) msg = '本次為期末專題口頭報告，沒有新的講義。流程表、互評表與六組簡報在下方。';
         else if (!s.items.length) msg = '本次沒有新的講義。';
         else if (!s.unlocked) msg = '本次教材尚未開放。';
         else if (!ready.length) msg = '本次教材尚未開放。';
