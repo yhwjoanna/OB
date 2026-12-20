@@ -531,8 +531,7 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
         { unit: '影片', label: '04 職場無禮', href: 'https://drive.google.com/file/d/1_tyP8R0_h5xIaaM-Bi8UFdhDrJtLNg2D/view', quiz: 'https://docs.google.com/forms/d/e/1FAIpQLSdgAZ0KVCVLHfttI2cDqj2o9Tr326w_gRoN2nkCBlFdyFuqmw/viewform' },
         { unit: '影片', label: '05 職場八卦', href: 'https://drive.google.com/file/d/1eQDZIGDgsTj7thHVMw6E2y_aArT02aP0/view', quiz: 'https://docs.google.com/forms/d/e/1FAIpQLScBOjKuH39HxkThKAFp1GB6Fy9Ci4fJb-GwqcNqj8QjT_a23A/viewform' },
         { unit: '影片', label: '06 印象管理', href: 'https://drive.google.com/file/d/1foslFJQA-rFyeRU4zlYrxfxnYKmRkGEB/view', quiz: 'https://docs.google.com/forms/d/e/1FAIpQLSfb7cvAnNhom3INqBVcbbHRHmXK7qKU3K_clQt514JQt0xDvg/viewform' },
-        { unit: '影片', label: '07 心理安全感', href: 'https://drive.google.com/file/d/1rQC_RVmXJ7UHRBjjG2-PDxqXLkY8HeWM/view', quiz: 'https://docs.google.com/forms/d/e/1FAIpQLSdhbQMpWf2AGP9HGUzPfaMfJZWsYC-dKWnibOTljxzPiM6WIw/viewform' },
-        { unit: '模擬', label: '變動薪資計劃獎勵', href: 'sims/OB-06_sim_pay.html' }],
+        { unit: '影片', label: '07 心理安全感', href: 'https://drive.google.com/file/d/1rQC_RVmXJ7UHRBjjG2-PDxqXLkY8HeWM/view', quiz: 'https://docs.google.com/forms/d/e/1FAIpQLSdhbQMpWf2AGP9HGUzPfaMfJZWsYC-dKWnibOTljxzPiM6WIw/viewform' }],
       todo: '各組上傳教學短影片並觀看影展　·　個人作業二 12/27 17:00 截止',
       talk: { title: '遠傳的 AI 轉型與人才永續', who: '李明益，遠傳電信人力資源處協理', href: 'docs/guest_lectures_2026fall.pdf' } }
   ];
@@ -664,6 +663,7 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
         if (!s.items.length) msg = '本次為期末影展，沒有新的講義。';
         else if (!s.unlocked) msg = '本次教材尚未開放。';
         else if (!ready.length) msg = '本次教材尚未開放。';
+        else if (ready.every(function (x) { return x.quiz; })) msg = '本次影展共 ' + ready.length + ' 支影片，每支看完後作答測驗';
         else msg = '本次要讀的教材共 ' + ready.length + ' 份';
         box.appendChild(el('p', 'read', msg));
       }
