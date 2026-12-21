@@ -355,6 +355,7 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
   .btn:active,.toggle:active,.links a:active,.nav a:active{transform:none}
 }
 .nav a.lang{margin-left:.25rem;font-weight:700}
+.film-pair { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:100%; }
 </style>
 </head>
 <body>
@@ -467,108 +468,145 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
      ══════════════════════════════════════════════════════════ */
   var SESSIONS = [
     {
-      "n": 9,
-      "date": "2026-11-02",
-      "title": "Motivation Concepts and Applications",
-      "items": [
-        {
-          "unit": "CH 7·8",
-          "label": "Motivation Concepts and Applications",
-          "href": "../../lectures/OB-06_motivation_en.html"
-        }
-      ]
+        "n": 9,
+        "date": "2026-11-02",
+        "title": "Motivation Concepts and Applications",
+        "items": [
+            {
+                "unit": "CH 7·8",
+                "label": "Motivation Concepts and Applications",
+                "href": "../../lectures/OB-06_motivation_en.html"
+            }
+        ]
     },
     {
-      "n": 10,
-      "date": "2026-11-09",
-      "title": "Groups and Work Teams",
-      "items": [
-        {
-          "unit": "CH 9·10",
-          "label": "Groups and Work Teams",
-          "href": "../../lectures/OB-07_teams_en.html"
-        },
-        {
-          "unit": "SURVEY",
-          "label": "OB Assessment Questionnaire",
-          "href": "https://docs.google.com/forms/d/e/1FAIpQLSf7u7LulmCKVGRE1QuOzI35gXbEuZNi984EnKG2hVrAebUxCA/viewform"
-        }
-      ]
+        "n": 10,
+        "date": "2026-11-09",
+        "title": "Groups and Work Teams",
+        "items": [
+            {
+                "unit": "CH 9·10",
+                "label": "Groups and Work Teams",
+                "href": "../../lectures/OB-07_teams_en.html"
+            },
+            {
+                "unit": "SURVEY",
+                "label": "OB Assessment Questionnaire",
+                "href": "https://docs.google.com/forms/d/e/1FAIpQLSf7u7LulmCKVGRE1QuOzI35gXbEuZNi984EnKG2hVrAebUxCA/viewform"
+            }
+        ]
     },
     {
-      "n": 11,
-      "date": "2026-11-16",
-      "title": "Communication and Leadership",
-      "items": [
-        {
-          "unit": "CH 11·12",
-          "label": "Communication and Leadership",
-          "href": "../../lectures/OB-08_leadership_en.html"
-        },
-        {
-          "unit": "SIM",
-          "label": "Variable Pay Plan Simulation",
-          "href": "../../sims/OB-06_sim_pay_en.html"
-        }
-      ],
-      "todo": "Final project check-in with each group"
+        "n": 11,
+        "date": "2026-11-16",
+        "title": "Communication and Leadership",
+        "items": [
+            {
+                "unit": "CH 11·12",
+                "label": "Communication and Leadership",
+                "href": "../../lectures/OB-08_leadership_en.html"
+            },
+            {
+                "unit": "SIM",
+                "label": "Variable Pay Plan Simulation",
+                "href": "../../sims/OB-06_sim_pay_en.html"
+            }
+        ],
+        "todo": "Final project check-in with each group"
     },
     {
-      "n": 12,
-      "date": "2026-11-23",
-      "title": "Organizational Culture and Change",
-      "items": [
-        {
-          "unit": "CH 16",
-          "label": "Organizational Culture and Change",
-          "href": "../../lectures/OB-12_culture_en.html"
-        },
-        {
-          "unit": "SIM",
-          "label": "The Difficult Teammate Simulation",
-          "href": "../../sims/OB-07_sim_teammate_en.html"
-        },
-        {
-          "unit": "CLASS",
-          "label": "Class Discussion: GHRM Culture",
-          "href": "../../lectures/discussion_1123_culture_en.html"
-        }
-      ]
+        "n": 12,
+        "date": "2026-11-23",
+        "title": "Organizational Culture and Change",
+        "items": [
+            {
+                "unit": "CH 16",
+                "label": "Organizational Culture and Change",
+                "href": "../../lectures/OB-12_culture_en.html"
+            },
+            {
+                "unit": "SIM",
+                "label": "The Difficult Teammate Simulation",
+                "href": "../../sims/OB-07_sim_teammate_en.html"
+            },
+            {
+                "unit": "CLASS",
+                "label": "Class Discussion: GHRM Culture",
+                "href": "../../lectures/discussion_1123_culture_en.html"
+            }
+        ]
     },
     {
-      "n": 13,
-      "date": "2026-11-30",
-      "title": "Stress and Health in Organizations",
-      "items": [
-        {
-          "unit": "CH 18",
-          "label": "Stress and Health in Organizations",
-          "href": "../../lectures/OB-10_stress_en.html"
-        }
-      ]
+        "n": 13,
+        "date": "2026-11-30",
+        "title": "Stress and Health in Organizations",
+        "items": [
+            {
+                "unit": "CH 18",
+                "label": "Stress and Health in Organizations",
+                "href": "../../lectures/OB-10_stress_en.html"
+            }
+        ]
     },
     {
-      "n": 14,
-      "date": "2026-12-07",
-      "open": "2026-11-30",
-      "title": "Power and Politics",
-      "items": [
-        {
-          "unit": "CH 13",
-          "label": "Power and Politics",
-          "href": "../../lectures/OB-09_power_en.html"
-        }
-      ],
-      "todo": "Individual Assignment 2 due Friday 12/11, 23:59"
+        "n": 14,
+        "date": "2026-12-07",
+        "open": "2026-11-30",
+        "title": "Power and Politics",
+        "items": [
+            {
+                "unit": "CH 13",
+                "label": "Power and Politics",
+                "href": "../../lectures/OB-09_power_en.html"
+            }
+        ],
+        "todo": "Individual Assignment 2 due Friday 12/11, 23:59"
     },
     {
-      "n": 16,
-      "date": "2026-12-21",
-      "title": "Final Project Presentations",
-      "items": [],
-      "todo": "Upload the final project video by 23:59 the day before"
+        "n": 16,
+        "date": "2026-12-21",
+        "title": "Final Project Presentations",
+        "items": [
+            {
+                "unit": "Video",
+                "label": "01 Psychological Capital",
+                "href": "https://drive.google.com/file/d/1THbJ9bj1A8U8X5QP7VOKt6Xw90arY7AE/view",
+                "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSf-EklOsjLPC3DkE9YADTOpe_QFbxOfXL0-Utx7GWaUhr86jQ/viewform"
+            },
+            {
+                "unit": "Video",
+                "label": "02 Work Engagement",
+                "href": "https://drive.google.com/file/d/1UD_mAiXvctVoOCBFsVvNwfdMFBYd18dC/view",
+                "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSf80NDfsWu2N8Jb5abq8n2LiVU4gyc9wD3HYpcVHosINnJV0Q/viewform"
+            },
+            {
+                "unit": "Video",
+                "label": "03 Job Burnout",
+                "href": "https://drive.google.com/file/d/1XklxlnqdFkrAOljpvZDA5DF0JVOzRjrO/view",
+                "quiz": "https://docs.google.com/forms/d/e/1FAIpQLScpCaMt4efmTsKxFEb1eC6uHAlQsh0is6FFUVOG9AFljNvJMQ/viewform"
+            },
+            {
+                "unit": "Video",
+                "label": "04 Workplace Gossip",
+                "href": "https://drive.google.com/file/d/1uEqtQIqf0RibFVhbqsUBeNmgk_tqokxU/view",
+                "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSfiQYPofmLem951fAadbG5dTCGNzzHILdSjw_r95vtezO3dOw/viewform"
+            },
+            {
+                "unit": "Video",
+                "label": "05 Impression Management",
+                "href": "https://drive.google.com/file/d/1P7BW93zHM451_nIXGpiHZKjFOma2c2V2/view",
+                "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSf1BX3TQGXMaGHSP1x3eQwitnwIG56oeHdt5Y88tjM4z0lgMg/viewform"
+            },
+            {
+                "unit": "Video",
+                "label": "06 Psychological Safety",
+                "href": "https://drive.google.com/file/d/1qrN9yNVcIjbRj9keYIFq7Xe-lWUA7y1t/view",
+                "quiz": "https://docs.google.com/forms/d/e/1FAIpQLSdnhfjKkDXOwxQTwTQlixQhGJrR2HFqFpJCmKicDMOgcakB4Q/viewform"
+            }
+        ],
+        "todo": "Upload the final project video by 23:59 the day before"
     }
-  ];
+];
 
   var JOIN = 'https://classroom.google.com/';
 
@@ -716,12 +754,20 @@ footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);
         if (!s.items.length) msg = 'Final project presentations; no new materials this week.';
         else if (!s.unlocked) msg = 'Materials for this week are not yet available.';
         else if (!ready.length) msg = 'Materials for this week are not yet available.';
+        else if (ready.every(function (x) { return x.quiz; })) msg = 'Watch each of the ' + ready.length + ' videos in order, then complete its quiz.';
         else msg = 'Materials for this week: ' + ready.length;
         box.appendChild(el('p', 'read', msg));
       }
       if (s.items.length) {
         var pills = el('div', 'pills');
-        s.items.forEach(function (it) { pills.appendChild(pill(it, s.unlocked, idx === curIdx)); });
+        s.items.forEach(function (it) {
+          if (it.quiz) {
+            var pair = el('span', 'film-pair');
+            pair.appendChild(pill(it, s.unlocked, idx === curIdx));
+            pair.appendChild(pill({ unit: 'Quiz', label: it.label + ' Quiz', href: it.quiz }, s.unlocked, false));
+            pills.appendChild(pair);
+          } else pills.appendChild(pill(it, s.unlocked, idx === curIdx));
+        });
         box.appendChild(pills);
       }
       if (idx === curIdx && s.unlocked && s.items.some(function (x) {
